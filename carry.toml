@@ -139,3 +139,18 @@ note = "carries the two runtime commits; the third commit adds KUnit tests to hc
 pr = "aurora-silicon/linux#3608"
 commit = "87830763197ebd055c6c84b7160112a3f5ed28a0"
 why = "Asahi GPU: honor fault_log_ratelimit() in mark_pending_events() so suppressed GPU fault/timeout bursts do not leak Pending events lines"
+
+[[carry]]
+ours = "omacom/linux-aurora#457"
+commit = "2bafa2221e691ce88c1354f92afc6a437c02559f"
+after = "c27570ea293657ea08f13ccb2ceac94fd3ade6bb"
+why = "J514M (14-inch M3 Max): 120 Hz presents at 120 fps and the backlight registers (swap timestamps, panel nits)"
+upstream = "7.3 port of omacom/linux-aurora#457 (Scott Jones, 7.2 line, open); no aurora-silicon PR yet. Drops when it lands upstream"
+
+[[carry]]
+ours = "m3-max-14-16-parity"
+commit = "c7f57dabb20df38813388715d832d1252ec71456"
+after = "2bafa2221e691ce88c1354f92afc6a437c02559f"
+deps = ["omacom/linux-aurora#457"]
+why = "14-inch M3 Max: J514C/J514M display records match the 16-inch (J514 panel pinned, fixes #540 on aura b17); GPU firmware pinned per chip, so a J514C on the 14.8 stub keeps native graphics"
+upstream = "no aurora-silicon PR yet; omacom-side parity of the M3 Max board guards. Needs an upstream PR once qualified on a J514C and a J514M"
